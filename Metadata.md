@@ -1,0 +1,127 @@
+This page serves as a reference for how certain blocks utilize their metadata/damage values.
+
+## Different Rotation Formats
+
+| Group | Items                 |
+| ----: | --------------------- |
+| **A** | Torch, Pumpkin, Lever |
+| **B** | Stairs                |
+| **C** | Bed                   |
+| **D** | Furnace               |
+| **E** | Ladder, Wall Signs    |
+| **F** | Piston, Sticky Piston |
+| **G** | Trapdoor              |
+
+| Group | North | South | East | West | Up  | Down |
+| ----: | :---: | :---: | :--: | :--: | :-: | :--: |
+| **A** |   1   |   2   |  3   |  4   |  5  |  -   |
+| **B** |   0   |   1   |  2   |  3   |  -  |  -   |
+| **C** |       |   2   |      |      |  -  |  -   |
+| **D** |       |       |      |      |  -  |  -   |
+| **E** |   5   |   4   |  3   |  2   |  -  |  -   |
+| **F** |   5   |   4   |  3   |  2   |  1  |  0   |
+| **G** |   3   |   2   |  1   |  0   |     |      |
+
+Wall attached items, such as signs, trapdoors, ladders or torches will be classified based on the direction they face towards, aka the direction away from the block they're attached to.
+Pistons are classified by which way the head is pointing.
+Stairs by which way they look when placed by a player.
+Furnaces, Pumpkins etc. by which way their front faces.
+
+## Bed
+
+A beds' direction is determined based on the direction the player faces when sleeping.
+If I had to guess, the 3rd bit is used for if the bed has a player in it or not, but I have not been able to test this. For all I know it goes unused.
+
+| Metadata | Binary | Orientation | Part |
+| -------- | ------ | ----------- | ---- |
+| 0        | 0000   | West        | Foot |
+| 1        | 0001   | North       | Foot |
+| 2        | 0010   | East        | Foot |
+| 3        | 0011   | South       | Foot |
+| 4        | 0100   |             | Foot |
+| 5        | 0101   |             | Foot |
+| 6        | 0110   |             | Foot |
+| 7        | 0111   |             | Foot |
+| 8        | 1000   | West        | Head |
+| 9        | 1001   | North       | Head |
+| 10       | 1010   | East        | Head |
+| 11       | 1011   | South       | Head |
+| 12       | 1100   |             | Head |
+| 13       | 1101   |             | Head |
+| 14       | 1110   |             | Head |
+| 15       | 1111   |             | Head |
+
+## Door
+The 4th Bit is used to determine whether a door is open or closed.
+In this case, the facing direction is determined by where the thinner side goes when the door is closed.
+
+| Metadata | Binary | Part   | State  | Facing |
+| -------- | ------ | ------ | ------ | ------ |
+| 0        | 0000   | Bottom | Closed | South  |
+| 1        | 0001   | Bottom | Closed | West   |
+| 2        | 0010   | Bottom | Closed | North  |
+| 3        | 0011   | Bottom | Closed | East   |
+| 4        | 0100   | Bottom | Open   | South  |
+| 5        | 0101   | Bottom | Open   | West   |
+| 6        | 0110   | Bottom | Open   | North  |
+| 7        | 0111   | Bottom | Open   | East   |
+| 8        | 1000   | Top    | Closed | South  |
+| 9        | 1001   | Top    | Closed | West   |
+| 10       | 1010   | Top    | Closed | North  |
+| 11       | 1011   | Top    | Closed | East   |
+| 12       | 1100   | Top    | Open   | South  |
+| 13       | 1101   | Top    | Open   | West   |
+| 14       | 1110   | Top    | Open   | North  |
+| 15       | 1111   | Top    | Open   | East   |
+Flipped doors seem to also use the Open/Closed bit to determine their state, but in reverse.
+
+## Trapdoor
+A trapdoors orientation is based on which side is facing outward from the wall it's attached to.
+The 4th Bit appears to go unused.
+
+| Metadata | Binary | State  | Facing |
+| -------- | ------ | ------ | ------ |
+| 0        | 0000   | Open   | West   |
+| 1        | 0001   | Open   | East   |
+| 2        | 0010   | Open   | South  |
+| 3        | 0011   | Open   | North  |
+| 4        | 0100   | Closed | West   |
+| 5        | 0101   | Closed | East   |
+| 6        | 0110   | Closed | South  |
+| 7        | 0111   | Closed | North  |
+| 8        | 1000   |        |        |
+| 9        | 1001   |        |        |
+| 10       | 1010   |        |        |
+| 11       | 1011   |        |        |
+| 12       | 1100   |        |        |
+| 13       | 1101   |        |        |
+| 14       | 1110   |        |        |
+| 15       | 1111   |        |        |
+
+
+## Growth State for Plants
+Saplings store their growth progress in their Metadata.
+
+## Water and Lava
+Flowing Water and Lava only refers to liquids that need to be ticked. Still Water and Lava, even when visually flowing, are not ticked.
+
+The Metadata for Liquids refers to how tall the liquid should be. 
+
+| Metadata | Binary | Height | State  |
+| -------- | ------ | ------ | ------ |
+| 0        | 0000   | 14/16  |        |
+| 1        | 0001   | 14/16  |        |
+| 2        | 0010   | 12/16  |        |
+| 3        | 0011   |        |        |
+| 4        | 0100   |        |        |
+| 5        | 0101   |        |        |
+| 6        | 0110   |        |        |
+| 7        | 0111   |        |        |
+| 8        | 1000   |        | Source |
+| 9        | 1001   |        | Source |
+| 10       | 1010   |        | Source |
+| 11       | 1011   |        | Source |
+| 12       | 1100   |        | Source |
+| 13       | 1101   |        | Source |
+| 14       | 1110   |        | Source |
+| 15       | 1111   |        | Source |
