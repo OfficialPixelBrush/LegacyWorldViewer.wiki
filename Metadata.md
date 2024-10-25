@@ -1,6 +1,7 @@
 This page serves as a reference for how certain blocks utilize their metadata/damage values.
 
 ## Different Rotation Formats
+Rotation in a Minecraft world is easily found out by looking at the sun. In versions prior to Release 1.0.0, the sun rose in the North and set in the South. This is the orientation that will be used on this page going forward.
 
 | Group | Items                 |
 | ----: | --------------------- |
@@ -12,21 +13,17 @@ This page serves as a reference for how certain blocks utilize their metadata/da
 | **F** | Piston, Sticky Piston |
 | **G** | Trapdoor              |
 
-| Group | North | South | East | West | Up  | Down |
-| ----: | :---: | :---: | :--: | :--: | :-: | :--: |
-| **A** |   1   |   2   |  3   |  4   |  5  |  -   |
-| **B** |   0   |   1   |  2   |  3   |  -  |  -   |
-| **C** |       |   2   |      |      |  -  |  -   |
-| **D** |       |       |      |      |  -  |  -   |
-| **E** |   5   |   4   |  3   |  2   |  -  |  -   |
-| **F** |   5   |   4   |  3   |  2   |  1  |  0   |
-| **G** |   3   |   2   |  1   |  0   |     |      |
+| Group | East | West | South | North | Up  | Down |
+| ----: | :--: | :--: | :---: | :---: | :-: | :--: |
+| **A** |  1   |  2   |   3   |   4   |  5  |  -   |
+| **B** |  0   |  1   |   2   |   3   |  -  |  -   |
+| **C** |      |  2   |       |       |  -  |  -   |
+| **D** |      |      |       |       |  -  |  -   |
+| **E** |  5   |  4   |   3   |   2   |  -  |  -   |
+| **F** |  5   |  4   |   3   |   2   |  1  |  0   |
+| **G** |  3   |  2   |   1   |   0   |     |      |
 
-Wall attached items, such as signs, trapdoors, ladders or torches will be classified based on the direction they face towards, aka the direction away from the block they're attached to.
-Pistons are classified by which way the head is pointing.
-Stairs by which way they look when placed by a player.
-Furnaces, Pumpkins etc. by which way their front faces.
-
+Wall attached items, such as signs, ladders or torches will be classified based on the direction they face towards, aka the direction away from the block they're attached to.
 ## Bed
 
 A beds' direction is determined based on the direction the player faces when sleeping.
@@ -34,61 +31,59 @@ If I had to guess, the 3rd bit is used for if the bed has a player in it or not,
 
 | Metadata | Binary | Orientation | Part |
 | -------- | ------ | ----------- | ---- |
-| 0        | 0000   | West        | Foot |
-| 1        | 0001   | North       | Foot |
-| 2        | 0010   | East        | Foot |
-| 3        | 0011   | South       | Foot |
+| 0        | 0000   | North        | Foot |
+| 1        | 0001   | East       | Foot |
+| 2        | 0010   | South        | Foot |
+| 3        | 0011   | West       | Foot |
 | 4        | 0100   |             | Foot |
 | 5        | 0101   |             | Foot |
 | 6        | 0110   |             | Foot |
 | 7        | 0111   |             | Foot |
-| 8        | 1000   | West        | Head |
-| 9        | 1001   | North       | Head |
-| 10       | 1010   | East        | Head |
-| 11       | 1011   | South       | Head |
+| 8        | 1000   | North        | Head |
+| 9        | 1001   | East       | Head |
+| 10       | 1010   | South        | Head |
+| 11       | 1011   | West       | Head |
 | 12       | 1100   |             | Head |
 | 13       | 1101   |             | Head |
 | 14       | 1110   |             | Head |
 | 15       | 1111   |             | Head |
-
 ## Door
 The 4th Bit is used to determine whether a door is open or closed.
-In this case, the facing direction is determined by where the thinner side goes when the door is closed.
+In this case, the facing direction is determined by where the thinner side goes when the door is closed
 
 | Metadata | Binary | Part   | State  | Facing |
 | -------- | ------ | ------ | ------ | ------ |
-| 0        | 0000   | Bottom | Closed | South  |
-| 1        | 0001   | Bottom | Closed | West   |
-| 2        | 0010   | Bottom | Closed | North  |
-| 3        | 0011   | Bottom | Closed | East   |
-| 4        | 0100   | Bottom | Open   | South  |
-| 5        | 0101   | Bottom | Open   | West   |
-| 6        | 0110   | Bottom | Open   | North  |
-| 7        | 0111   | Bottom | Open   | East   |
-| 8        | 1000   | Top    | Closed | South  |
-| 9        | 1001   | Top    | Closed | West   |
-| 10       | 1010   | Top    | Closed | North  |
-| 11       | 1011   | Top    | Closed | East   |
-| 12       | 1100   | Top    | Open   | South  |
-| 13       | 1101   | Top    | Open   | West   |
-| 14       | 1110   | Top    | Open   | North  |
-| 15       | 1111   | Top    | Open   | East   |
+| 0        | 0000   | Bottom | Closed | West  |
+| 1        | 0001   | Bottom | Closed | North   |
+| 2        | 0010   | Bottom | Closed | East  |
+| 3        | 0011   | Bottom | Closed | South   |
+| 4        | 0100   | Bottom | Open   | West  |
+| 5        | 0101   | Bottom | Open   | North   |
+| 6        | 0110   | Bottom | Open   | East  |
+| 7        | 0111   | Bottom | Open   | South   |
+| 8        | 1000   | Top    | Closed | West  |
+| 9        | 1001   | Top    | Closed | North   |
+| 10       | 1010   | Top    | Closed | East  |
+| 11       | 1011   | Top    | Closed | South   |
+| 12       | 1100   | Top    | Open   | West  |
+| 13       | 1101   | Top    | Open   | North   |
+| 14       | 1110   | Top    | Open   | East  |
+| 15       | 1111   | Top    | Open   | South   |
 Flipped doors seem to also use the Open/Closed bit to determine their state, but in reverse.
-
 ## Trapdoor
 A trapdoors orientation is based on which side is facing outward from the wall it's attached to.
 The 4th Bit appears to go unused.
 
 | Metadata | Binary | State  | Facing |
 | -------- | ------ | ------ | ------ |
-| 0        | 0000   | Open   | West   |
-| 1        | 0001   | Open   | East   |
-| 2        | 0010   | Open   | South  |
-| 3        | 0011   | Open   | North  |
-| 4        | 0100   | Closed | West   |
-| 5        | 0101   | Closed | East   |
-| 6        | 0110   | Closed | South  |
-| 7        | 0111   | Closed | North  |
+| 0        | 0000   | Open   | North  |
+| 1        | 0001   | Open   | South  |
+| 2        | 0010   | Open   | West   |
+| 3        | 0011   | Open   | East   |
+| 4        | 0100   | Closed | North  |
+| 5        | 0101   | Closed | South  |
+| 6        | 0110   | Closed | West   |
+| 7        | 0111   | Closed | East   |
 | 8        | 1000   |        |        |
 | 9        | 1001   |        |        |
 | 10       | 1010   |        |        |
