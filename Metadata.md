@@ -1,7 +1,7 @@
 This page serves as a reference for how certain blocks utilize their metadata/damage values.
 
 ## Different Rotation Formats
-Rotation in a Minecraft world is easily found out by looking at the sun. In versions prior to Release 1.0.0, the sun rose in the North and set in the South. This is the orientation that will be used on this page going forward.
+Rotation in a Minecraft world is easily found out by looking at the sun. In versions prior to Release 1.0.0[, the sun rose in the North and set in the South](https://minecraft.wiki/w/Sun#History). This is the orientation that will be used on this page going forward.
 
 | Group | Items                 |
 | ----: | --------------------- |
