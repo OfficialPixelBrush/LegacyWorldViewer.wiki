@@ -47,6 +47,7 @@ If I had to guess, the 3rd bit is used for if the bed has a player in it or not,
 | 13       | 1101   |             | Head |
 | 14       | 1110   |             | Head |
 | 15       | 1111   |             | Head |
+
 ## Door
 The 4th Bit is used to determine whether a door is open or closed.
 In this case, the facing direction is determined by where the thinner side goes when the door is closed
@@ -69,7 +70,9 @@ In this case, the facing direction is determined by where the thinner side goes 
 | 13       | 1101   | Top    | Open   | North   |
 | 14       | 1110   | Top    | Open   | East  |
 | 15       | 1111   | Top    | Open   | South   |
+
 Flipped doors seem to also use the Open/Closed bit to determine their state, but in reverse.
+
 ## Trapdoor
 A trapdoors orientation is based on which side is facing outward from the wall it's attached to.
 The 4th Bit appears to go unused.
@@ -92,7 +95,6 @@ The 4th Bit appears to go unused.
 | 13       | 1101   |        |        |
 | 14       | 1110   |        |        |
 | 15       | 1111   |        |        |
-
 
 ## Growth State for Plants
 Saplings store their growth progress in their Metadata.
