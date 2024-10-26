@@ -1,4 +1,6 @@
 This page serves as a reference for how certain blocks utilize their metadata/damage values.
+Please Check out the [Minecraft Wiki](https://minecraft.wiki/w/Java_Edition_data_values/Pre-flattening#Piston_Extension) for more Information.
+
 ### Leaves
 Some leaves seem to have the 4th Bit, the purpose of this has yet to be determined.
 
