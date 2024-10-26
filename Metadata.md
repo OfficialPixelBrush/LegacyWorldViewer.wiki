@@ -12,25 +12,29 @@ Some leaves seem to have the 4th Bit, the purpose of this has yet to be determin
 ## Different Rotation Formats
 Rotation in a Minecraft world is easily found out by looking at the sun. In versions prior to Release 1.0.0, the sun rose in the North and set in the South. This is the orientation that will be used on this page going forward.
 
-| Group | Items                 |
-| ----: | --------------------- |
-| **A** | Torch, Pumpkin, Lever |
-| **B** | Stairs                |
-| **C** | Bed                   |
-| **D** | Furnace               |
-| **E** | Ladder, Wall Signs    |
-| **F** | Piston, Sticky Piston |
-| **G** | Trapdoor              |
+| Group | Items                  |
+| ----: | ---------------------- |
+| **A** | Torch, Lever           |
+| **B** | Stairs                 |
+| **C** | Bed                    |
+| **D** | Furnace                |
+| **E** | Ladder, Wall Signs     |
+| **F** | Piston, Sticky Piston  |
+| **G** | Trapdoor               |
+| **H** | Wooden Door, Iron Door |
+| **I** | Pumpkin, Lit Pumpkin   |
 
 | Group | East | West | South | North | Up  | Down |
 | ----: | :--: | :--: | :---: | :---: | :-: | :--: |
 | **A** |  1   |  2   |   3   |   4   |  5  |  -   |
 | **B** |  0   |  1   |   2   |   3   |  -  |  -   |
-| **C** |      |  2   |       |       |  -  |  -   |
+| **C** |  1   |  3   |   2   |   0   |  -  |  -   |
 | **D** |      |      |       |       |  -  |  -   |
 | **E** |  5   |  4   |   3   |   2   |  -  |  -   |
 | **F** |  5   |  4   |   3   |   2   |  1  |  0   |
-| **G** |  3   |  2   |   1   |   0   |     |      |
+| **G** |  3   |  2   |   1   |   0   |  -  |  -   |
+| **H** |  0   |  2   |   1   |   3   |  -  |  -   |
+| **I** |  3   |  1   |   0   |   2   |  -  |  -   |
 
 Wall attached items, such as signs, ladders or torches will be classified based on the direction they face towards, aka the direction away from the block they're attached to.
 ## Bed
@@ -62,22 +66,22 @@ In this case, the facing direction is determined by where the thinner side goes 
 
 | Metadata | Binary | Part   | State  | Facing |
 | -------- | ------ | ------ | ------ | ------ |
-| 0        | 0000   | Bottom | Closed | West  |
-| 1        | 0001   | Bottom | Closed | North   |
-| 2        | 0010   | Bottom | Closed | East  |
-| 3        | 0011   | Bottom | Closed | South   |
-| 4        | 0100   | Bottom | Open   | West  |
-| 5        | 0101   | Bottom | Open   | North   |
-| 6        | 0110   | Bottom | Open   | East  |
-| 7        | 0111   | Bottom | Open   | South   |
-| 8        | 1000   | Top    | Closed | West  |
-| 9        | 1001   | Top    | Closed | North   |
-| 10       | 1010   | Top    | Closed | East  |
-| 11       | 1011   | Top    | Closed | South   |
-| 12       | 1100   | Top    | Open   | West  |
-| 13       | 1101   | Top    | Open   | North   |
-| 14       | 1110   | Top    | Open   | East  |
-| 15       | 1111   | Top    | Open   | South   |
+| 0        | 0000   | Bottom | Closed | West   |
+| 1        | 0001   | Bottom | Closed | North  |
+| 2        | 0010   | Bottom | Closed | East   |
+| 3        | 0011   | Bottom | Closed | South  |
+| 4        | 0100   | Bottom | Open   | West   |
+| 5        | 0101   | Bottom | Open   | North  |
+| 6        | 0110   | Bottom | Open   | East   |
+| 7        | 0111   | Bottom | Open   | South  |
+| 8        | 1000   | Top    | Closed | West   |
+| 9        | 1001   | Top    | Closed | North  |
+| 10       | 1010   | Top    | Closed | East   |
+| 11       | 1011   | Top    | Closed | South  |
+| 12       | 1100   | Top    | Open   | West   |
+| 13       | 1101   | Top    | Open   | North  |
+| 14       | 1110   | Top    | Open   | East   |
+| 15       | 1111   | Top    | Open   | South  |
 
 Flipped doors seem to also use the Open/Closed bit to determine their state, but in reverse.
 ## Trapdoor
@@ -102,7 +106,7 @@ The 4th Bit appears to go unused.
 | 13       | 1101   |        |        |
 | 14       | 1110   |        |        |
 | 15       | 1111   |        |        |
-
+dw
 
 ## Growth State for Plants
 Saplings store their growth progress in their Metadata.
@@ -110,23 +114,19 @@ Saplings store their growth progress in their Metadata.
 ## Water and Lava
 Flowing Water and Lava only refers to liquids that need to be ticked. Still Water and Lava, even when visually flowing, are not ticked.
 
-The Metadata for Liquids refers to how tall the liquid should be. 
+The Metadata for Liquids refers to how far away from the source it has flowed.
 
-| Metadata | Binary | Height | State  |
-| -------- | ------ | ------ | ------ |
-| 0        | 0000   | 14/16  |        |
-| 1        | 0001   | 14/16  |        |
-| 2        | 0010   | 12/16  |        |
-| 3        | 0011   |        |        |
-| 4        | 0100   |        |        |
-| 5        | 0101   |        |        |
-| 6        | 0110   |        |        |
-| 7        | 0111   |        |        |
-| 8        | 1000   |        | Source |
-| 9        | 1001   |        | Source |
-| 10       | 1010   |        | Source |
-| 11       | 1011   |        | Source |
-| 12       | 1100   |        | Source |
-| 13       | 1101   |        | Source |
-| 14       | 1110   |        | Source |
-| 15       | 1111   |        | Source |
+The 4th Bit is always set for vertically flowing liquids. These blocks maintain the above blocks' first 3 Bits
+
+| Metadata | Binary | Height                              | State            |
+| -------- | ------ | ----------------------------------- | ---------------- |
+| 0        | 0000   | 16/16 or 14/16 (if top-most liquid) | Source           |
+| 1        | 0001   | 14/16                               | Flowing Sideways |
+| 2        | 0010   | 12/16                               | Flowing Sideways |
+| 3        | 0011   | 10/16                               | Flowing Sideways |
+| 4        | 0100   | 8/16                                | Flowing Sideways |
+| 5        | 0101   | 6/16                                | Flowing Sideways |
+| 6        | 0110   | 4/16                                | Flowing Sideways |
+| 7        | 0111   | 2/16                                | Flowing Sideways |
+| 8-15     | 1xxxx  | 16/16                               | Flowing Downards |
+
