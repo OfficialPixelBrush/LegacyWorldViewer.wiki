@@ -1,7 +1,16 @@
 This page serves as a reference for how certain blocks utilize their metadata/damage values.
+### Leaves
+Some leaves seem to have the 4th Bit, the purpose of this has yet to be determined.
+
+| Meta | Binary | Tree   |
+| ---- | ------ | ------ |
+| 0    | 0000   | Oak    |
+| 1    | 0001   | Spruce |
+| 2    | 0010   | Birch  |
+| 3    | 0011   | -      |
 
 ## Different Rotation Formats
-Rotation in a Minecraft world is easily found out by looking at the sun. In versions prior to Release 1.0.0[, the sun rose in the North and set in the South](https://minecraft.wiki/w/Sun#History). This is the orientation that will be used on this page going forward.
+Rotation in a Minecraft world is easily found out by looking at the sun. In versions prior to Release 1.0.0, the sun rose in the North and set in the South. This is the orientation that will be used on this page going forward.
 
 | Group | Items                 |
 | ----: | --------------------- |
@@ -47,7 +56,6 @@ If I had to guess, the 3rd bit is used for if the bed has a player in it or not,
 | 13       | 1101   |             | Head |
 | 14       | 1110   |             | Head |
 | 15       | 1111   |             | Head |
-
 ## Door
 The 4th Bit is used to determine whether a door is open or closed.
 In this case, the facing direction is determined by where the thinner side goes when the door is closed
@@ -72,7 +80,6 @@ In this case, the facing direction is determined by where the thinner side goes 
 | 15       | 1111   | Top    | Open   | South   |
 
 Flipped doors seem to also use the Open/Closed bit to determine their state, but in reverse.
-
 ## Trapdoor
 A trapdoors orientation is based on which side is facing outward from the wall it's attached to.
 The 4th Bit appears to go unused.
@@ -95,6 +102,7 @@ The 4th Bit appears to go unused.
 | 13       | 1101   |        |        |
 | 14       | 1110   |        |        |
 | 15       | 1111   |        |        |
+
 
 ## Growth State for Plants
 Saplings store their growth progress in their Metadata.
