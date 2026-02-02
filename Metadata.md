@@ -108,7 +108,6 @@ The 4th Bit appears to go unused.
 | 13       | 1101   |        |        |
 | 14       | 1110   |        |        |
 | 15       | 1111   |        |        |
-dw
 
 ## Growth State for Plants
 Saplings store their growth progress in their Metadata.
