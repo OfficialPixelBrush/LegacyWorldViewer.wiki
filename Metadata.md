@@ -120,15 +120,15 @@ The Metadata for Liquids refers to how far away from the source it has flowed.
 
 The 4th Bit is always set for vertically flowing liquids. These blocks maintain the above blocks' first 3 Bits
 
-| Metadata | Binary | Height                              | State            |
-| -------- | ------ | ----------------------------------- | ---------------- |
-| 0        | 0000   | 16/16 or 14/16 (if top-most liquid) | Source           |
-| 1        | 0001   | 14/16                               | Flowing Sideways |
-| 2        | 0010   | 12/16                               | Flowing Sideways |
-| 3        | 0011   | 10/16                               | Flowing Sideways |
-| 4        | 0100   | 8/16                                | Flowing Sideways |
-| 5        | 0101   | 6/16                                | Flowing Sideways |
-| 6        | 0110   | 4/16                                | Flowing Sideways |
-| 7        | 0111   | 2/16                                | Flowing Sideways |
-| 8-15     | 1xxxx  | 16/16                               | Flowing Downards |
+| Metadata | Binary | Height                              | State             |
+| -------- | ------ | ----------------------------------- | ----------------- |
+| 0        | 0000   | 16/16 or 14/16 (if top-most liquid) | Source            |
+| 1        | 0001   | 14/16                               | Flowing Sideways  |
+| 2        | 0010   | 12/16                               | Flowing Sideways  |
+| 3        | 0011   | 10/16                               | Flowing Sideways  |
+| 4        | 0100   | 8/16                                | Flowing Sideways  |
+| 5        | 0101   | 6/16                                | Flowing Sideways  |
+| 6        | 0110   | 4/16                                | Flowing Sideways  |
+| 7        | 0111   | 2/16                                | Flowing Sideways  |
+| 8-15     | 1xxx   | 16/16                               | Flowing Downwards |
 
